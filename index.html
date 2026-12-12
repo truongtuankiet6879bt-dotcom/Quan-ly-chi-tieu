@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản Lý Chi Tiêu</title>
+<meta name="claude:search" content="Ứng dụng quản lý chi tiêu và tiết kiệm bằng các hũ. Người dùng tạo hũ, nạp hoặc rút tiền bằng tiền mặt hoặc tài khoản ngân hàng, xem sao kê theo ngày giờ. Dữ liệu lưu trên thiết bị, mật khẩu 6 số được băm. Giống ví hũ tiết kiệm.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6f5;--card:#fff;--tx:#17211d;--mu:#68756f;--ac:#0f8a6a;--acx:#fff;--bd:#dde4e0;--rd:#d64545;--ok:#e3f4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111816;--card:#1b2420;--tx:#e8efec;--mu:#97a69f;--ac:#3cc19b;--acx:#06251c;--bd:#2c3833;--rd:#ff7b7b;--ok:#17352c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111816;--card:#1b2420;--tx:#e8efec;--mu:#97a69f;--ac:#3cc19b;--acx:#06251c;--bd:#2c3833;--rd:#ff7b7b;--ok:#17352c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.big{font-size:30px;font-weight:700;margin:4px 0;word-break:break-word}
+.mu{color:var(--mu);font-size:14px}
+label{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+button{font:inherit;border:0;border-radius:10px;padding:12px 16px;background:var(--ac);color:var(--acx);font-weight:600;cursor:pointer}
+button.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+button.dng{background:var(--rd);color:#fff}
+button.ic{background:transparent;color:var(--tx);padding:6px 10px;font-size:22px}
+.full{width:100%;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jar{cursor:pointer}.jar b{display:block;margin-bottom:4px}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.err{color:var(--rd);font-size:14px;margin-top:8px;min-height:18px}
+.warn{background:var(--ok);padding:10px;border-radius:10px;font-size:14px;margin-bottom:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.md{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+.tx{border-bottom:1px solid var(--bd);padding:10px 0}.tx:last-child{border:0}
+.p{color:var(--ac);font-weight:700}.m{color:var(--rd);font-weight:700}
+.seg{display:flex;gap:8px}.seg button{flex:1}
+.tag{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--bd);border-radius:20px;padding:4px 10px;margin:3px 4px 3px 0;font-size:14px}
+:root{--bg:#eef3f1;--sh:0 6px 20px rgba(15,60,45,.08);--g1:#0f8a6a;--g2:#27b88d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1513;--sh:0 6px 20px rgba(0,0,0,.35);--g1:#0d6e55;--g2:#1f9c78}}
+:root[data-theme="dark"]{--bg:#0e1513;--sh:0 6px 20px rgba(0,0,0,.35);--g1:#0d6e55;--g2:#1f9c78}
+body{background:linear-gradient(180deg,var(--bg),var(--bg));font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1{font-size:22px;letter-spacing:-.3px}
+h2{font-size:16px;font-weight:700}
+.card{border:0;border-radius:20px;box-shadow:var(--sh);padding:18px}
+.hero{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero:before{content:"";position:absolute;right:30px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero>*{position:relative;z-index:1}
+.hero .mu{color:rgba(255,255,255,.82)}
+.hero .big{font-size:34px;letter-spacing:-.5px}
+.hero button{background:#fff;color:#0b6e54;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hero button.sec{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.hero .bar{background:rgba(255,255,255,.28)}.hero .bar i{background:#fff}
+button{border-radius:14px;padding:13px 18px;transition:transform .12s,opacity .12s}
+button:active{transform:scale(.97)}button:disabled{opacity:.5}
+button.ic{width:42px;height:42px;padding:0;border-radius:50%;background:var(--card);box-shadow:var(--sh);font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+button.sec{border:1.5px solid var(--bd)}
+input,select{border-radius:14px;border:1.5px solid var(--bd);background:var(--bg);padding:13px 14px}
+input:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px rgba(15,138,106,.18)}
+.jar{display:block;transition:transform .15s}.jar:active{transform:scale(.98)}
+.jh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ji{width:44px;height:44px;border-radius:14px;background:var(--ok);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.jh b{margin:0;font-size:16px}.jh .p{font-size:18px}
+.bar{height:8px;border-radius:8px}.bar i{background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:8px}
+.ov{backdrop-filter:blur(3px);animation:fd .2s}
+.md{border-radius:26px 26px 0 0;animation:up .25s ease-out}
+.md:before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--bd);margin:-6px auto 12px}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fd{from{opacity:0}}
+.tx{padding:12px 0}
+.tag{background:var(--ok);border:0;padding:6px 12px}
+.tag button.ic{width:22px;height:22px;box-shadow:none;background:transparent;font-size:14px}
+.warn{border-radius:14px}
+.pk{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:42px;height:42px;padding:0;border-radius:12px;background:var(--bg);border:2px solid transparent;font-size:20px}
+.sw.on{border-color:var(--tx);box-shadow:0 0 0 2px var(--card) inset}
+.otp{display:flex;gap:8px}
+.ob{flex:1;min-width:0;height:54px;padding:0;text-align:center;font-size:22px;font-weight:700;border-radius:14px}
+.otp.ok .ob{border-color:var(--ac);background:var(--ok);animation:pp .35s both}
+.otp.ok .ob:nth-child(2){animation-delay:.05s}.otp.ok .ob:nth-child(3){animation-delay:.1s}.otp.ok .ob:nth-child(4){animation-delay:.15s}.otp.ok .ob:nth-child(5){animation-delay:.2s}.otp.ok .ob:nth-child(6){animation-delay:.25s}
+@keyframes pp{50%{transform:scale(1.15)}}
+.fx{animation:fi .45s ease-out}@keyframes fi{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.dn{text-align:center;padding:8px 0 4px}
+.ck{width:84px;height:84px;margin:0 auto 12px;display:block}
+.ck circle{fill:none;stroke:var(--ac);stroke-width:3;stroke-dasharray:166;stroke-dashoffset:166;animation:dr .5s ease-out forwards}
+.ck path{fill:none;stroke:var(--ac);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:dr .35s .45s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pop{animation:pop .5s ease-out}@keyframes pop{40%{transform:scale(1.1)}}
+.acc{padding:0;overflow:hidden}.ah{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;color:var(--tx);border-radius:0;padding:16px 18px;font-size:16px;text-align:left}.ah:after{content:"›";font-size:24px;transition:transform .2s}.ah.on:after{transform:rotate(90deg)}.ab{padding:0 18px 18px}
+.lg{width:84px;height:84px;border-radius:22px;display:block;margin:0 auto 14px;box-shadow:var(--sh)}
+.ic2{width:20px;height:20px;border-radius:6px;vertical-align:-4px;margin-right:6px}
+.pk{max-height:176px;overflow:auto}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const KEY="qlct_v1",enc=new TextEncoder();
+let S={user:null,banks:[],jars:[],tx:[]},V={page:"home",jar:null},M=null,memOnly=false,fails=0,lockUntil=0,unlocked=false,LK=null,hidAt=0;
+const QI="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgOTYgOTYiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwZjhhNmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZmM3OWEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjQiIGZpbGw9InVybCgjZykiLz4KPGNpcmNsZSBjeD0iODIiIGN5PSIxNCIgcj0iMzQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xIi8+CjxlbGxpcHNlIGN4PSI0OCIgY3k9Ijg0IiByeD0iMTgiIHJ5PSIzIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMTgiLz4KPHJlY3QgeD0iMjgiIHk9IjMzIiB3aWR0aD0iNDAiIGhlaWdodD0iNDYiIHJ4PSIxNSIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSIzMSIgeT0iMjYiIHdpZHRoPSIzNCIgaGVpZ2h0PSI5IiByeD0iNC41IiBmaWxsPSIjZDlmMmU4Ii8+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iNTciIHI9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwZjhhNmEiIHN0cm9rZS13aWR0aD0iNSIvPgo8cGF0aCBkPSJNNTUgNjRMNjEgNzAiIHN0cm9rZT0iI2Y1YjgyZSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iNDgiIGN5PSIxNSIgcj0iOC41IiBmaWxsPSIjZmZkMTY2IiBzdHJva2U9IiNmNWI4MmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI0OCIgY3k9IjE1IiByPSI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNWI4MmUiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjwvc3ZnPgo=";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>new Intl.NumberFormat("vi-VN").format(n)+" ₫";
+const num=s=>parseInt(String(s).replace(/\D/g,""),10)||0;
+const p2=n=>String(n).padStart(2,"0");
+const fdt=t=>{const d=new Date(t);return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())} - ${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`};
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){memOnly=true}
+ S.banks=S.banks.map(b=>typeof b==="string"?{n:b,no:"",h:""}:b);
+ if(S.user&&!S.user.qs){S.user.qs=S.user.rq?[{q:S.user.rq,a:S.user.ra}]:[];delete S.user.rq;delete S.user.ra}
+ if(S.rst&&Date.now()>=S.rst)S={user:null,banks:[],jars:[],tx:[]}}
+const bl=b=>b.no?b.n+" · "+b.no:b.n;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){memOnly=true}}
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function hashPw(pw,salt){const k=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);return b64(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:200000,hash:"SHA-256"},k,256))}
+async function makeCred(pw){const salt=crypto.getRandomValues(new Uint8Array(16));return{salt:b64(salt),hash:await hashPw(pw,salt)}}
+async function checkPw(pw,hard){
+ if(Date.now()<lockUntil)return"Nhập sai nhiều lần. Thử lại sau "+Math.ceil((lockUntil-Date.now())/1000)+" giây.";
+ const h=await hashPw(pw,unb64(S.user.salt));
+ if(eq(h,S.user.hash)){fails=0;return null}
+ if(++fails>=5){fails=0;if(hard){S.lockUntil=Date.now()+36e5;save();unlocked=false;M=null;LK=null;V={page:"home",jar:null};render();return"Đã khoá ứng dụng 1 tiếng."}lockUntil=Date.now()+30000;return"Sai mật khẩu 5 lần. Khoá 30 giây."}
+ return"Mật khẩu không đúng."}
+const is6=s=>/^\d{6}$/.test(s);
+const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g," ");
+const eq=(a,b)=>{let d=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)d|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return d===0};
+async function checkAns(x,ra){
+ if(Date.now()<lockUntil)return"Khoá tạm thời, thử lại sau "+Math.ceil((lockUntil-Date.now())/1000)+" giây.";
+ const h=await hashPw(norm(x),unb64(ra.salt));
+ if(eq(h,ra.hash)){fails=0;return null}
+ if(++fails>=5){fails=0;lockUntil=Date.now()+30000;return"Sai 5 lần. Khoá 30 giây."}
+ return"Câu trả lời không đúng."}
+let fgOk=false;
+const cd=ms=>{ms=Math.max(0,Math.ceil(ms/1000));return p2(ms/3600|0)+":"+p2(ms%3600/60|0)+":"+p2(ms%60)};
+const rstBox=()=>S.rst?`<div class="warn"><b>Đang chờ reset hũ tiết kiệm</b><br>Còn <b data-cd="${S.rst}">${cd(S.rst-Date.now())}</b> nữa toàn bộ hũ và dữ liệu sẽ bị xoá để bạn thiết lập lại. Trong thời gian này không thể đăng nhập, chỉ có thể hoàn tác.<button class="sec full" onclick="undoRst()">Hoàn tác</button></div>`:"";
+let cfRst=false;const startRst=()=>{cfRst=false;if(!S.rst){S.rst=Date.now()+432e5;save()}render()},undoRst=()=>{S.rst=0;save();render()};
+function lockView(){
+ if(S.rst)return `<div style="text-align:center;margin-top:60px"><img class="lg" src="${QI}" alt=""><h1>Ứng dụng đã bị khoá</h1><p class="mu">Bạn đã chọn “Không nhớ câu trả lời”.</p></div>${rstBox()}`;
+ if((S.lockUntil||0)>Date.now())return `<div style="text-align:center;margin-top:60px"><img class="lg" src="${QI}" alt=""><h1>Ứng dụng đã bị khoá</h1><p class="mu">Bạn đã nhập sai mật khẩu 5 lần. Thử lại sau <b data-cd="${S.lockUntil}">${cd(S.lockUntil-Date.now())}</b></p></div>${rstBox()}`;
+ if(LK==="forgot"){
+  const qs=S.user.qs||[];let h=`<h1 style="margin:20px 0 12px">Quên mật khẩu</h1>`;
+  if(fgOk)h+=`<div class="card"><p class="p" style="margin-top:0">Câu trả lời đúng. Hãy đặt mật khẩu mới.</p><label>Mật khẩu mới (6 số)</label>${pwInput("np")}<label>Nhập lại mật khẩu mới</label>${pwInput("np2")}<div class="err" id="err"></div><button class="full" onclick="doForgot()">Đặt lại mật khẩu</button></div>`;
+  else h+=`<div class="card">${qs.length?qs.map((x,i)=>`<label>${esc(x.q)}</label><input id="fa${i}" autocomplete="off">`).join("")+`<div class="err" id="err"></div><button class="full" onclick="chkForgot()">Xác nhận câu trả lời</button>`:`<p>Bạn chưa thiết lập câu hỏi bảo mật nên chỉ có một cách là reset ứng dụng. Toàn bộ hũ và dữ liệu sẽ bị xoá.</p>`}${cfRst?`<div class="warn"><b>Bạn chắc chắn chứ?</b><br>Sau khi xác nhận, ứng dụng sẽ bị khoá và không thể đăng nhập. Sau 12 tiếng, toàn bộ hũ tiết kiệm và dữ liệu sẽ bị reset. Trong thời gian chờ chỉ có thể hoàn tác.</div><button class="dng full" onclick="startRst()">Chắc chắn</button><button class="sec full" onclick="cfRst=false;render()">Huỷ</button>`:`<button class="sec full" onclick="cfRst=true;render()">${qs.length?"Không nhớ câu trả lời":"Reset ứng dụng"}</button>`}</div>`;
+  return h+rstBox()+`<button class="sec full" onclick="LK=null;fgOk=false;cfRst=false;render()">Quay lại</button>`}
+ return `<div style="text-align:center;margin-top:60px"><img class="lg" src="${QI}" alt=""><h1>Quản Lý Chi Tiêu</h1><p class="mu">Xin chào, ${esc(S.user.name)}</p></div><div class="card"><label>Mật khẩu</label>${pwInput("lp")}<div class="err" id="err"></div><button class="sec full" onclick="LK='forgot';render()">Quên mật khẩu</button></div>${rstBox()}`}
+let ubz=false;
+async function doUnlock(){const p=val("lp");if(ubz||!is6(p))return;
+ ubz=true;const r=await checkPw(p);ubz=false;if(r)return err(r);
+ $(".otp").classList.add("ok");try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+ await new Promise(s=>setTimeout(s,550));enter()}
+async function chkForgot(){const qs=S.user.qs;
+ if(qs.some((x,i)=>!val("fa"+i).trim()))return err("Hãy trả lời tất cả các câu hỏi.");
+ for(let i=0;i<qs.length;i++){const r=await checkAns(val("fa"+i),qs[i].a);if(r)return err(r)}
+ fgOk=true;render()}
+async function doForgot(){const n=val("np"),q=val("np2");if(!fgOk)return;
+ if(!is6(n))return err("Mật khẩu mới phải gồm đúng 6 chữ số.");
+ if(n!==q)return err("Hai mật khẩu không khớp.");
+ Object.assign(S.user,await makeCred(n));fgOk=false;save();enter()}
+const total=()=>S.jars.reduce((a,j)=>a+j.bal,0);
+const IC=["🏺","🏠","🚗","✈️","🎓","💍","🛒","🎁","💊","📱","🍜","☕","🎮","📚","👶","🐶","🐱","🏖️","💻","🎵","⚽","🏥","👕","🔧","🌱","💡","🛵","🎂","💼","🏦","🪙","🎬"],CO=["#0f8a6a","#2f7dd1","#8a5cd6","#e0803a","#d64f7b","#c9a227"];
+const icn=j=>j.ic||"🏺",col=j=>j.co||"#0f8a6a";
+function prog(j,w){
+ if(!j.goal)return `<div class="bar"><i style="width:0"></i></div><span class="mu">Chưa đặt mục tiêu · bấm ⚙️ để đặt</span>`;
+ const pr=Math.min(100,Math.floor(j.bal/j.goal*100)),left=Math.max(0,j.goal-j.bal);
+ return `<div class="bar"><i style="width:${pr}%;${w?"":"background:"+col(j)}"></i></div><div class="row mu"><span>${pr}%${pr>=100?" 🎉 Đạt mục tiêu":""}</span><span>${left?"Còn thiếu "+money(left):"Mục tiêu "+money(j.goal)}</span></div>`}
+function pickers(j){M.ic=M.ic||(j?icn(j):IC[0]);M.co=M.co||(j?col(j):CO[0]);
+ return `<label>Biểu tượng</label><div class="pk">${IC.map(i=>`<button type="button" class="sw ${i===M.ic?"on":""}" data-k="ic" onclick="pick('ic','${i}',this)">${i}</button>`).join("")}</div><label>Màu</label><div class="pk">${CO.map(c=>`<button type="button" class="sw ${c===M.co?"on":""}" data-k="co" style="background:${c}" onclick="pick('co','${c}',this)"></button>`).join("")}</div>`}
+function pick(k,v,el){M[k]=v;document.querySelectorAll('.sw[data-k="'+k+'"]').forEach(b=>b.classList.remove("on"));el.classList.add("on")}
+const go=(page,jar=null)=>{V={page,jar};M=null;render()};
+const err=t=>{const e=$("#err");if(e)e.textContent=t||"";if(t)document.querySelectorAll('.otp[data-for="lp"],.otp[data-for="pp"]').forEach(w=>{[...w.children].forEach(i=>{i.value="";i.type="password"});otpSync(w);w.firstElementChild.focus()})};
+const val=id=>($("#"+id)||{}).value||"";
+function pwInput(id){return `<div class="otp" data-for="${id}">${[1,2,3,4,5,6].map(i=>`<input class="ob" type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chữ số ${i}">`).join("")}</div><input type="hidden" id="${id}">`}
+function otpSync(w){const h=document.getElementById(w.dataset.for);h.value=[...w.children].map(i=>i.value).join("");return h.value}
+const mask=i=>{i.type="password"},isOb=t=>t.classList&&t.classList.contains("ob"),nxt=w=>{const c=[...w.children];return c.find(i=>!i.value)||c[5]};
+document.addEventListener("input",e=>{const t=e.target;if(!isOb(t))return;
+ t.value=t.value.replace(/\D/g,"").slice(-1);const w=t.parentNode,p=t.previousElementSibling;if(p)mask(p);
+ if(t.value){t.type="text";clearTimeout(t._m);t._m=setTimeout(()=>mask(t),350);if(t.nextElementSibling)t.nextElementSibling.focus()}
+ if(otpSync(w).length===6&&w.dataset.for==="lp")doUnlock()});
+document.addEventListener("keydown",e=>{const t=e.target;if(!isOb(t))return;
+ if(e.key==="Backspace"){if(!t.value){const p=t.previousElementSibling;if(p){p.value="";p.focus();otpSync(t.parentNode)}e.preventDefault()}}
+ else if(e.key==="Enter"){if(t.parentNode.dataset.for==="lp")doUnlock()}
+ else if(e.key.startsWith("Arrow")||e.key==="Home"||e.key==="End")e.preventDefault()});
+document.addEventListener("mousedown",e=>{if(isOb(e.target)){e.preventDefault();nxt(e.target.parentNode).focus()}});
+document.addEventListener("focusin",e=>{const t=e.target;if(!isOb(t))return;const g=nxt(t.parentNode);if(g!==t)g.focus()});
+document.addEventListener("paste",e=>{const t=e.target;if(!isOb(t))return;
+ e.preventDefault();const d=((e.clipboardData||window.clipboardData).getData("text")||"").replace(/\D/g,"").slice(0,6),w=t.parentNode;
+ [...w.children].forEach((i,k)=>{i.value=d[k]||"";mask(i)});nxt(w).focus();if(otpSync(w).length===6&&w.dataset.for==="lp")doUnlock()});
+
+function render(){
+ const a=$("#app");
+ const warn=memOnly?`<div class="warn">Không lưu được dữ liệu trên thiết bị này. Dữ liệu chỉ tồn tại trong phiên hiện tại.</div>`:"";
+ if(!S.user){a.innerHTML=warn+setupView();return}
+ if(!unlocked){a.innerHTML=warn+lockView();const f=document.querySelector(".ob");if(f&&(!LK||fgOk))f.focus();return}
+ a.innerHTML=warn+({home:homeView,jar:jarView,stmt:stmtView,set:setView}[V.page])()+(M?modalView():"");
+ if(V.page==="stmt")filterStmt();
+ const pf=document.querySelector('.otp[data-for="pp"] .ob');if(pf)pf.focus();
+}
+function setupView(){return `<h1>Quản Lý Chi Tiêu</h1><p class="mu">Thiết lập lần đầu. Dữ liệu chỉ lưu trên thiết bị của bạn.</p>
+<div class="card"><label>Họ và tên (bắt buộc)</label><input id="nm" autocomplete="name">
+<label>Mật khẩu (6 số)</label>${pwInput("pw","••••••")}
+<label>Nhập lại mật khẩu</label>${pwInput("pw2","••••••")}
+<label>Câu hỏi bảo mật (không bắt buộc, dùng khi quên mật khẩu)</label><input id="rq" maxlength="80" placeholder="Ví dụ: Tên con vật đầu tiên của bạn?"><label>Câu trả lời</label><input id="ra" maxlength="60" autocomplete="off">
+<div class="err" id="err"></div><button class="full" onclick="doSetup()">Bắt đầu</button></div>`}
+async function doSetup(){
+ const n=val("nm").trim(),p=val("pw"),q=val("pw2");
+ if(!n)return err("Vui lòng nhập họ và tên.");
+ if(!is6(p))return err("Mật khẩu phải gồm đúng 6 chữ số.");
+ if(p!==q)return err("Hai mật khẩu không khớp.");
+ const rq=val("rq").trim(),ra=norm(val("ra"));
+ if((rq||ra)&&!(rq&&ra))return err("Nhập đủ cả câu hỏi và câu trả lời, hoặc để trống cả hai.");
+ S.user={name:n,...await makeCred(p),qs:rq?[{q:rq,a:await makeCred(ra)}]:[]};unlocked=true;save();render()}
+
+function homeView(){
+ const jars=S.jars.map(j=>{const pr=j.goal?Math.min(100,Math.round(j.bal/j.goal*100)):null;
+ return `<div class="card jar" onclick="go('jar',${j.id})"><div class="jh"><div class="ji" style="background:${col(j)}22">${icn(j)}</div><div><b>${esc(j.name)}</b><div class="p">${money(j.bal)}</div></div></div>${prog(j)}</div>`}).join("");
+ return `<div class="row"><div><div class="mu">Xin chào, ${esc(S.user.name)}</div><h1>Quản Lý Chi Tiêu</h1></div><button class="ic" onclick="go('set')" aria-label="Cài đặt">⚙️</button></div>
+<div class="card hero" style="margin-top:14px"><div class="mu">💰 Số tiền tích lũy</div><div class="big">${money(total())}</div><div class="mu">${S.jars.length} hũ tiết kiệm</div><button class="sec full" onclick="openM({t:'gate',to:'stmt'})">Xem sao kê</button></div>
+<div class="row"><h2>Hũ tiết kiệm</h2><button onclick="openM({t:'newjar'})">+ Tạo hũ</button></div>
+${jars||`<p class="mu">Chưa có hũ nào. Bấm “Tạo hũ” để bắt đầu.</p>`}`}
+
+function jarView(){
+ const j=S.jars.find(x=>x.id===V.jar);if(!j){V.page="home";return homeView()}
+ const pr=j.goal?Math.min(100,Math.round(j.bal/j.goal*100)):null;
+ return `<div class="row"><button class="ic" onclick="go('home')" aria-label="Quay lại">←</button><h1>${icn(j)} ${esc(j.name)}</h1><button class="ic" onclick="openM({t:'jset'})" aria-label="Cài đặt hũ">⚙️</button></div>
+<div class="card hero" style="margin-top:12px;background:linear-gradient(135deg,${col(j)},${col(j)}bb)"><div class="mu">Số tiền tích lũy</div><div class="big">${money(j.bal)}</div>
+${prog(j,1)}
+<div class="grid" style="margin-top:14px;grid-template-columns:repeat(3,1fr)"><button onclick="openM({t:'tx',kind:'nap',step:1,d:{}})">Nạp</button><button class="sec" onclick="openM({t:'tx',kind:'rut',step:1,d:{}})">Rút</button><button class="sec" onclick="openM({t:'tf',step:1,d:{}})">Chuyển</button></div></div>${jarStmt(j)}`}
+
+function jarStmt(j){
+ const L=S.tx.filter(x=>x.jar===j.id&&x.t>=Date.now()-30*864e5).sort((a,b)=>b.t-a.t);
+ return `<div class="card"><h2 style="margin-top:0">Sao kê 1 tháng gần nhất</h2>${L.length?L.map(txRow).join(""):`<p class="mu">Không có giao dịch trong 1 tháng qua.</p>`}</div>`}
+const msg=(id,t,ok)=>{const e=$("#"+id);if(e){e.style.color=ok?"var(--ac)":"";e.textContent=t||""}};
+const acc=(k,t,b)=>{const on=V.open===k;return `<div class="card acc"><button class="ah ${on?"on":""}" onclick="tg('${k}')">${t}</button>${on?`<div class="ab">${b}</div>`:""}</div>`};
+function tg(k){if(V.open===k){V.open=null;return render()}
+ if(k==="pw"||k==="sq"){V[k+"Ok"]=false;return openM({t:"gate",to:k})}
+ V.open=k;render()}
+function setView(){
+ const nd=S.user.nameAt?Math.ceil((S.user.nameAt+30*864e5-Date.now())/864e5):0;
+ const bk=S.banks.map((b,i)=>`<div class="tx"><div class="row"><b>${esc(b.n)}</b><button class="ic" style="width:34px;height:34px;font-size:15px" onclick="delBank(${i})" aria-label="Xoá">✕</button></div><div class="mu">Số tài khoản: ${esc(b.no)||"—"}</div><div class="mu">Chủ tài khoản: ${esc(b.h)||"—"}</div></div>`).join("")||`<p class="mu">Chưa có ngân hàng.</p>`;
+ const qs=(S.user.qs||[]).map((x,i)=>`<div class="tx"><b>${esc(x.q)}</b><div class="grid" style="margin-top:8px"><button class="sec" onclick="openM({t:'sqe',i:${i}})">Sửa</button><button class="dng" onclick="openM({t:'sqd',i:${i}})">Xoá</button></div></div>`).join("")||`<p class="mu">Chưa có câu hỏi.</p>`;
+ return `<div class="row"><button class="ic" onclick="go('home')" aria-label="Quay lại">←</button><h1>Cài đặt</h1><span></span></div><div style="height:12px"></div>
+${acc("nm","Họ và tên",`<label style="margin-top:0">Họ và tên</label><input id="nm" value="${esc(S.user.name)}" ${nd>0?"disabled":""}>${nd>0?`<p class="mu">Tên chỉ được đổi 1 lần trong 30 ngày. Còn ${nd} ngày nữa bạn mới đổi lại được.</p>`:`<p class="mu">Sau khi đổi, 30 ngày sau mới được đổi tên lại.</p><button class="full" onclick="saveName()">Đổi tên</button>`}<div class="err" id="err1"></div>`)}
+${acc("bk","Ngân hàng ("+S.banks.length+"/5)",bk+(S.banks.length<5?`<label>Tên ngân hàng</label><input id="bk" maxlength="40"><label>Số tài khoản</label><input id="bn" inputmode="numeric" maxlength="24"><label>Chủ tài khoản</label><input id="bh" maxlength="60"><div class="err" id="err2"></div><button class="full" onclick="addBank()">Thêm ngân hàng</button>`:`<p class="mu">Đã đạt tối đa 5 ngân hàng.</p>`))}
+${acc("pw","Đổi mật khẩu",`<label style="margin-top:0">Mật khẩu mới (6 số)</label>${pwInput("np")}<label>Nhập lại mật khẩu mới</label>${pwInput("np2")}<div class="err" id="err4"></div><button class="full" onclick="chgPw()">Đổi mật khẩu</button>`)}
+${acc("sq","Câu hỏi bảo mật",qs+((S.user.qs||[]).length<2?`<button class="full" onclick="openM({t:'sqe',i:-1})">+ Thêm câu hỏi</button>`:`<p class="mu">Tối đa 2 câu hỏi.</p>`))}
+<button class="sec full" onclick="unlocked=false;LK=null;V={page:'home',jar:null};render()"><img class="ic2" src="${QI}" alt="">Khoá ứng dụng ngay</button>`}
+function saveName(){const n=val("nm").trim();if(!n)return msg("err1","Nhập họ và tên.");if(n===S.user.name)return msg("err1","Tên mới trùng với tên hiện tại.");openM({t:"nm",n})}
+function addBank(){const n=val("bk").trim(),no=val("bn").replace(/\s+/g,""),h=val("bh").trim();
+ if(!n||!no||!h)return msg("err2","Nhập đủ tên ngân hàng, số tài khoản và chủ tài khoản.");
+ if(!/^\d{6,20}$/.test(no))return msg("err2","Số tài khoản gồm 6–20 chữ số.");
+ if(S.banks.some(b=>b.n.toLowerCase()===n.toLowerCase()&&b.no===no))return msg("err2","Tài khoản này đã có.");
+ if(S.banks.length>=5)return;S.banks.push({n,no,h});save();render()}
+function delBank(i){S.banks.splice(i,1);save();render()}
+async function chgPw(){const n=val("np"),q=val("np2");if(!V.pwOk)return;
+ if(!is6(n))return msg("err4","Mật khẩu mới phải gồm đúng 6 chữ số.");
+ if(n!==q)return msg("err4","Hai mật khẩu mới không khớp.");
+ Object.assign(S.user,await makeCred(n));save();V.pwOk=false;V.open=null;done("Đã đổi mật khẩu","Mật khẩu mới đã có hiệu lực")}
+const GT={pw:"đổi mật khẩu",sq:"quản lý câu hỏi bảo mật",stmt:"xem sao kê",jst:"xem sao kê của hũ"};
+const gateView=()=>`<h2 style="margin-top:0">Nhập mật khẩu</h2><p class="mu">Nhập mật khẩu hiện tại để ${GT[M.to]}.</p>${pwInput("pp")}<div class="err" id="err"></div><button class="full" id="go" onclick="doGate()">Tiếp tục</button><button class="sec full" onclick="closeM()">Huỷ</button>`;
+async function doGate(){const p=val("pp");if(!is6(p))return err("Nhập mật khẩu 6 số.");
+ $("#go").disabled=true;const r=await checkPw(p,M.to==="pw");if(r){err(r);const g=$("#go");if(g)g.disabled=false;return}
+ const to=M.to;M=null;if(to==="stmt")return go("stmt");
+ if(to==="jst")V.js=true;else{V.open=to;V[to+"Ok"]=true}
+ render()}
+const sqeView=()=>{const x=(S.user.qs||[])[M.i];return `<h2 style="margin-top:0">${x?"Sửa":"Thêm"} câu hỏi bảo mật</h2><label>Câu hỏi</label><input id="sq" maxlength="80" value="${esc(x?x.q:"")}"><label>Câu trả lời${x?" (để trống nếu giữ nguyên)":""}</label><input id="sa" maxlength="60" autocomplete="off"><div class="err" id="err"></div><button class="full" onclick="saveSq()">Lưu</button><button class="sec full" onclick="closeM()">Huỷ</button>`};
+async function saveSq(){const q=val("sq").trim(),a=norm(val("sa")),qs=S.user.qs=S.user.qs||[],o=qs[M.i];
+ if(!q)return err("Nhập câu hỏi.");if(!o&&!a)return err("Nhập câu trả lời.");
+ const it={q,a:a?await makeCred(a):o.a};if(o)qs[M.i]=it;else if(qs.length<2)qs.push(it);save();closeM()}
+const sqdView=()=>`<h2 style="margin-top:0">Xoá câu hỏi bảo mật?</h2><p>“${esc(S.user.qs[M.i].q)}”</p><button class="dng full" onclick="S.user.qs.splice(M.i,1);save();closeM()">Xoá</button><button class="sec full" onclick="closeM()">Không xoá</button>`;
+const nmView=()=>`<h2 style="margin-top:0">Đổi tên?</h2><p>Đổi tên thành <b>${esc(M.n)}</b>.<br>Sau khi đổi, bạn phải đợi 30 ngày mới đổi tên lại được.</p><button class="full" onclick="S.user.name=M.n;S.user.nameAt=Date.now();save();closeM()">Xác nhận đổi tên</button><button class="sec full" onclick="closeM()">Huỷ</button>`;
+
+function stmtView(){
+ const jo=S.jars.map(j=>`<option value="${j.id}">${esc(j.name)}</option>`).join("");
+ return `<div class="row"><button class="ic" onclick="go('home')" aria-label="Quay lại">←</button><h1>Sao kê</h1><span></span></div>
+<div class="card" style="margin-top:12px"><label>Hũ</label><select id="fj" onchange="filterStmt()"><option value="">Tất cả</option>${jo}</select>
+<label>Loại</label><select id="fk" onchange="filterStmt()"><option value="">Nạp và rút</option><option value="nap">Nạp</option><option value="rut">Rút</option><option value="chuyen">Chuyển giữa các hũ</option></select>
+<div class="grid"><div><label>Từ ngày</label><input id="fa" type="date" onchange="filterStmt()"></div><div><label>Đến ngày</label><input id="fb" type="date" onchange="filterStmt()"></div></div></div>
+<div class="grid" id="sm"></div><div class="card" id="sl"></div>`}
+const txRow=x=>`<div class="tx"><div class="row"><b>${esc(x.jn)}</b><span class="${x.kind==="nap"?"p":"m"}">${x.kind==="nap"?"+":"−"}${money(x.amt)}</span></div>
+ <div class="mu">${fdt(x.t)}</div><div class="mu">${x.m==="tf"?(x.kind==="nap"?"Chuyển đến, từ hũ: ":"Chuyển đi, sang hũ: ")+esc(x.src):(x.kind==="nap"?"Nạp":"Rút")+" · "+(x.m==="cash"?"Tiền mặt":"Tài khoản: "+esc(x.src))}</div>${x.why?`<div class="mu">Lý do: ${esc(x.why)}</div>`:""}</div>`;
+function filterStmt(){
+ const j=val("fj"),k=val("fk"),a=val("fa"),b=val("fb");
+ const t0=a?new Date(a+"T00:00:00").getTime():0,t1=b?new Date(b+"T23:59:59.999").getTime():Infinity;
+ const L=S.tx.filter(x=>(!j||x.jar==j)&&(!k||(k==="chuyen"?x.m==="tf":x.kind===k&&x.m!=="tf"))&&x.t>=t0&&x.t<=t1).sort((x,y)=>y.t-x.t);
+ const sn=L.filter(x=>x.kind==="nap"&&x.m!=="tf").reduce((a,x)=>a+x.amt,0),sr=L.filter(x=>x.kind==="rut"&&x.m!=="tf").reduce((a,x)=>a+x.amt,0);
+ $("#sm").innerHTML=`<div class="card"><div class="mu">Tổng nạp</div><div class="p">+${money(sn)}</div></div><div class="card"><div class="mu">Tổng rút</div><div class="m">−${money(sr)}</div></div>`;
+ $("#sl").innerHTML=L.length?L.map(txRow).join(""):`<p class="mu">Không có giao dịch phù hợp.</p>`}
+
+function enter(){unlocked=true;LK=null;V={page:"home",jar:null};M=null;if(S.rst){S.rst=0;save()}render();$("#app").classList.add("fx")}
+function done(msg,sub){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+ M={t:"done",msg,sub};render();
+ setTimeout(()=>{if(M&&M.t==="done"){closeM();const b=document.querySelector(".big");if(b)b.classList.add("pop")}},1500)}
+function openM(m){M=m;render()}
+function closeM(){M=null;render()}
+function modalView(){
+ const j=S.jars.find(x=>x.id===V.jar);let h="";
+ if(M.t==="newjar")h=`<h2 style="margin-top:0">Tạo hũ tiết kiệm</h2><label>Tên hũ</label><input id="jn" maxlength="40"><label>Mục tiêu (không bắt buộc)</label><input id="jg" inputmode="numeric" placeholder="Số tiền mục tiêu" oninput="fmtIn(this)">${pickers()}<div class="err" id="err"></div><button class="full" onclick="mkJar()">TẠO</button><button class="sec full" onclick="closeM()">Huỷ</button>`;
+ else if(M.t==="jset")h=`<h2 style="margin-top:0">Cài đặt hũ</h2><label>Tên hũ</label><input id="jn" maxlength="40" value="${esc(j.name)}">${pickers(j)}<label>Mục tiêu (để trống để bỏ mục tiêu)</label><input id="jg" inputmode="numeric" value="${j.goal||""}" oninput="fmtIn(this)"><div class="err" id="err"></div><button class="full" onclick="saveGoal()">Lưu thay đổi</button><button class="dng full" onclick="openM({t:'deljar'})">Xoá hũ</button><button class="sec full" onclick="closeM()">Đóng</button>`;
+ else if(M.t==="deljar")h=`<h2 style="margin-top:0">Xoá hũ “${esc(j.name)}”?</h2><p>Hũ đang có ${money(j.bal)}. Số tiền này sẽ không còn tính vào tiền tích lũy. Hành động này không thể hoàn tác.</p><button class="dng full" onclick="delJar()">Xoá hũ</button><button class="sec full" onclick="closeM()">Không xoá</button>`;
+ else if(M.t==="tx")h=txView(j);else if(M.t==="gate")h=gateView();else if(M.t==="sqe")h=sqeView();else if(M.t==="sqd")h=sqdView();else if(M.t==="nm")h=nmView();
+ else if(M.t==="tf")h=tfView(j);
+ else if(M.t==="done")h=`<div class="dn"><svg class="ck" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25"/><path d="M14 27l8 8 16-17"/></svg><h2 style="margin:0">${esc(M.msg)}</h2><p class="p" style="font-size:20px;margin:6px 0 0">${esc(M.sub)}</p></div>`;
+ return `<div class="ov" onclick="if(event.target===this)closeM()"><div class="md">${h}</div></div>`}
+function fmtIn(el){const n=num(el.value);el.value=n?new Intl.NumberFormat("vi-VN").format(n):""}
+function mkJar(){const n=val("jn").trim(),g=num(val("jg"));if(!n)return err("Nhập tên hũ.");
+ S.jars.push({id:Date.now(),name:n,goal:g||0,bal:0,ic:M.ic||IC[0],co:M.co||CO[0]});save();done("Tạo hũ thành công!",(M.ic||IC[0])+" "+n)}
+function saveGoal(){const j=S.jars.find(x=>x.id===V.jar),n=val("jn").trim();if(!n)return err("Nhập tên hũ.");
+ j.name=n;j.ic=M.ic||icn(j);j.co=M.co||col(j);j.goal=num(val("jg"));S.tx.forEach(x=>{if(x.jar===j.id)x.jn=n});save();closeM()}
+function delJar(){S.jars=S.jars.filter(x=>x.id!==V.jar);save();go("home")}
+
+function txView(j){
+ const nap=M.kind==="nap",T=nap?"Nạp tiền":"Rút tiền",d=M.d;
+ if(M.step===1){
+  const bo=S.banks.map(b=>`<option ${d.src===bl(b)?"selected":""}>${esc(bl(b))}</option>`).join("");
+  return `<h2 style="margin-top:0">${T} · ${esc(j.name)}</h2><label>${nap?"Nạp":"Rút"} (bao nhiêu tiền)</label><input id="am" inputmode="numeric" value="${d.amt?new Intl.NumberFormat("vi-VN").format(d.amt):""}" oninput="fmtIn(this)">
+  <label>Lựa chọn</label><select id="mt" onchange="toggleSrc()"><option value="cash" ${d.m==="cash"?"selected":""}>Tiền mặt</option><option value="acc" ${d.m==="acc"?"selected":""}>Tài khoản</option></select>
+  <div id="srcw" style="display:${d.m==="acc"?"block":"none"}"><label>Nguồn (ngân hàng)</label>${S.banks.length?`<select id="sr">${bo}</select>`:`<p class="mu">Bạn chưa thêm ngân hàng nào. Vào ⚙️ Cài đặt để thêm.</p>`}</div>
+  <label>Lý do ${nap?"(không bắt buộc)":"(bắt buộc)"}</label><input id="rs" maxlength="200" value="${esc(d.why||"")}">
+  <div class="err" id="err"></div><button class="full" onclick="txNext1()">Tiếp tục</button><button class="sec full" onclick="closeM()">Huỷ</button>`}
+ if(M.step===2)return `<h2 style="margin-top:0">Xác nhận ${nap?"nạp":"rút"}?</h2><p>${nap?"Nạp":"Rút"} <b>${money(d.amt)}</b> ${nap?"vào":"từ"} hũ “${esc(j.name)}”<br>Hình thức: ${d.m==="cash"?"Tiền mặt":"Tài khoản · "+esc(d.src)}${d.why?`<br>Lý do: ${esc(d.why)}`:""}</p>
+  ${nap?"":`<div class="warn"><b>Bạn đã cảm thấy lý do này phù hợp chưa?</b></div>`}
+  <button class="full" onclick="M.step=3;render()">${nap?"Xác nhận":"Phù hợp, tiếp tục"}</button><button class="sec full" onclick="M.step=1;render()">Quay lại sửa</button>`;
+ return `<h2 style="margin-top:0">Nhập mật khẩu</h2>${pwInput("pp","Mật khẩu 6 số")}<div class="err" id="err"></div><button class="full" id="go" onclick="txDo()">${nap?"Nạp":"Rút"} ${money(d.amt)}</button><button class="sec full" onclick="M.step=2;render()">Quay lại</button>`}
+function toggleSrc(){$("#srcw").style.display=val("mt")==="acc"?"block":"none"}
+function txNext1(){
+ const j=S.jars.find(x=>x.id===V.jar),amt=num(val("am")),m=val("mt"),why=val("rs").trim(),src=m==="acc"?val("sr"):"";
+ if(amt<=0)return err("Nhập số tiền lớn hơn 0.");
+ if(m==="acc"&&!src)return err("Chọn ngân hàng nguồn.");
+ if(M.kind==="rut"){if(!why)return err("Lý do rút tiền là bắt buộc.");if(amt>j.bal)return err("Số dư hũ không đủ. Hiện có "+money(j.bal)+".")}
+ M.d={amt,m,why,src};M.step=2;render()}
+async function txDo(){
+ const p=val("pp");if(!is6(p))return err("Nhập mật khẩu 6 số.");
+ $("#go").disabled=true;const r=await checkPw(p);
+ if(r){err(r);$("#go").disabled=false;return}
+ const j=S.jars.find(x=>x.id===V.jar),d=M.d;
+ if(M.kind==="rut"&&d.amt>j.bal){err("Số dư hũ không đủ.");$("#go").disabled=false;return}
+ j.bal+=M.kind==="nap"?d.amt:-d.amt;
+ S.tx.push({id:Date.now(),t:Date.now(),jar:j.id,jn:j.name,kind:M.kind,amt:d.amt,m:d.m,src:d.src,why:d.why});
+ save();done(M.kind==="nap"?"Nạp thành công":"Rút thành công",(M.kind==="nap"?"+":"−")+money(d.amt)+(M.kind==="nap"&&j.goal&&j.bal>=j.goal?" · 🎉 Đạt mục tiêu!":""))}
+function tfView(j){const d=M.d,o=S.jars.filter(x=>x.id!==j.id);
+ if(!o.length)return `<h2 style="margin-top:0">Chuyển tiền</h2><p class="mu">Bạn cần có ít nhất 2 hũ để chuyển tiền.</p><button class="sec full" onclick="closeM()">Đóng</button>`;
+ if(M.step===1)return `<h2 style="margin-top:0">Chuyển từ ${esc(j.name)}</h2><p class="mu">Số dư: ${money(j.bal)}</p><label>Chuyển đến hũ</label><select id="to">${o.map(x=>`<option value="${x.id}" ${d.to==x.id?"selected":""}>${icn(x)} ${esc(x.name)}</option>`).join("")}</select><label>Số tiền</label><input id="am" inputmode="numeric" value="${d.amt?new Intl.NumberFormat("vi-VN").format(d.amt):""}" oninput="fmtIn(this)"><label>Lý do (không bắt buộc)</label><input id="rs" maxlength="200" value="${esc(d.why||"")}"><div class="err" id="err"></div><button class="full" onclick="tfNext()">Tiếp tục</button><button class="sec full" onclick="closeM()">Huỷ</button>`;
+ const t=S.jars.find(x=>x.id==d.to);
+ if(M.step===2)return `<h2 style="margin-top:0">Xác nhận chuyển?</h2><p>Chuyển <b>${money(d.amt)}</b> từ hũ “${esc(j.name)}” sang hũ “${esc(t.name)}”.${d.why?`<br>Lý do: ${esc(d.why)}`:""}</p><button class="full" onclick="M.step=3;render()">Xác nhận</button><button class="sec full" onclick="M.step=1;render()">Quay lại sửa</button>`;
+ return `<h2 style="margin-top:0">Nhập mật khẩu</h2>${pwInput("pp","Mật khẩu 6 số")}<div class="err" id="err"></div><button class="full" id="go" onclick="tfDo()">Chuyển ${money(d.amt)}</button><button class="sec full" onclick="M.step=2;render()">Quay lại</button>`}
+function tfNext(){const j=S.jars.find(x=>x.id===V.jar),amt=num(val("am")),to=val("to");
+ if(amt<=0)return err("Nhập số tiền lớn hơn 0.");
+ if(amt>j.bal)return err("Số dư hũ không đủ. Hiện có "+money(j.bal)+".");
+ M.d={amt,to,why:val("rs").trim()};M.step=2;render()}
+async function tfDo(){const p=val("pp");if(!is6(p))return err("Nhập mật khẩu 6 số.");
+ $("#go").disabled=true;const r=await checkPw(p);if(r){err(r);$("#go").disabled=false;return}
+ const a=S.jars.find(x=>x.id===V.jar),b=S.jars.find(x=>x.id==M.d.to),d=M.d;
+ if(!b||d.amt>a.bal){err("Không thể chuyển: số dư không đủ.");$("#go").disabled=false;return}
+ a.bal-=d.amt;b.bal+=d.amt;const t=Date.now();
+ S.tx.push({id:t,t,jar:a.id,jn:a.name,kind:"rut",amt:d.amt,m:"tf",src:b.name,why:d.why},{id:t+1,t,jar:b.id,jn:b.name,kind:"nap",amt:d.amt,m:"tf",src:a.name,why:d.why});
+ save();done("Chuyển thành công",money(d.amt)+" → "+b.name)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hidAt=Date.now();else if(S.user&&unlocked&&hidAt&&Date.now()-hidAt>60000){unlocked=false;LK=null;M=null;V={page:"home",jar:null};render()}});
+setInterval(()=>{const n=Date.now();
+ if(S.rst&&n>=S.rst){S={user:null,banks:[],jars:[],tx:[]};save();unlocked=false;LK=null;fgOk=false;M=null;V={page:"home",jar:null};render();return}
+ if(S.user&&!unlocked){if(S.lockUntil&&n>=S.lockUntil){S.lockUntil=0;save();render();return}
+  document.querySelectorAll("[data-cd]").forEach(e=>e.textContent=cd(+e.dataset.cd-n))}},1000);
+document.head.insertAdjacentHTML("beforeend",`<link rel="icon" href="${QI}">`);
+load();render();
+</script>
+</body>
+</html>
